@@ -1,0 +1,85 @@
+/* Lanternfall — page shell. The game itself is one 1280x800 canvas;
+   this sheet only centres it on a dark vault backdrop and scales it down
+   to fit smaller windows without distorting the aspect ratio. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1100px 640px at 50% 38%, #14343a 0%, #0a1d22 52%, #050d10 100%);
+  color: #f3e9cf;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+#game {
+  width: min(1280px, 100%);
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  max-height: calc(100vh - 24px);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(243, 201, 105, 0.22),
+    0 0 90px rgba(243, 201, 105, 0.10);
+  background: #07161a;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#fallback {
+  display: none;
+  max-width: 34rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+body.no-canvas #game {
+  display: none;
+}
+
+body.no-canvas #fallback {
+  display: block;
+}
+
+@media (max-aspect-ratio: 8 / 5) {
+  #game {
+    width: 100%;
+    max-height: none;
+  }
+}
+
+@media (max-height: 560px) {
+  #stage {
+    padding: 4px;
+  }
+
+  #game {
+    max-height: calc(100vh - 8px);
+    border-radius: 8px;
+  }
+}
+
+#game:focus-visible {
+  outline: 3px solid #f3c969;
+  outline-offset: 3px;
+}
